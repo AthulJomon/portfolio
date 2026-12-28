@@ -10,7 +10,7 @@ import navItems from '../navItems.json';
  */
 export const NAV_ITEMS = navItems;
 
-/** Shared type treatment: Saira Black Condensed Italic, 60px on the frame. */
+/** Shared type treatment: Tektur Black at its narrowest, slanted, 60px on the frame. */
 export const navTypeClasses =
   'font-display font-black italic font-condensed text-portfolio-black text-[clamp(24px,4.17vw,60px)] leading-[1.2167]';
 

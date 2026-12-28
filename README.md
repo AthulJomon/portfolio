@@ -25,9 +25,10 @@ marquee animation, not two separate screens.
 Layout offsets are expressed as ratios of the 1440×1024 frame and type is set with `clamp()`,
 so the page scales fluidly below the design width while holding the composition.
 
-**Typography.** Saira, a squared techno face, at 62% width (`.font-condensed`). It stands in for the
-condensed Helvetica Neue in the Figma file, which has no web distribution, and sets words at almost
-the same width. The headline is upright at weight 800 and the links are italic at 900.
+**Typography.** Tektur, a techno face with chopped corners, at its narrowest width
+(`.font-condensed`, 75%): weight 900 for the headline and links, 700 for small text. It replaces the
+condensed Helvetica Neue in the Figma file. All type is slanted; Tektur has no italic, so browsers
+slant the upright.
 
 **Motion.** `Wallpaper.tsx` is a 12 second SVG loop at 12 drawings a second, so it stays sharp at
 any zoom. The figure and hills in `landscapeArt.ts` are traced from `public/landscape.png`. With
