@@ -25,7 +25,7 @@ const Etc: React.FC = () => (
           <h2 className="mt-5 font-black italic font-expanded text-[clamp(26px,3vw,44px)] leading-none">
             <a
               href={href}
-              className="underline decoration-2 underline-offset-8 hover:bg-portfolio-yellow hover:text-portfolio-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
+              className="relative after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] underline decoration-2 underline-offset-8 hover:bg-portfolio-yellow hover:text-portfolio-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
             >
               {title}
             </a>

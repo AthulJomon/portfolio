@@ -20,13 +20,13 @@ const Dev: React.FC = () => (
               {stack}, {year}
             </p>
             {links.length > 0 && (
-              <p className="mt-3 flex gap-5 font-bold">
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-4 font-bold">
                 {links.map(({ label, href }) => (
                   <a
                     key={href}
                     href={href}
                     aria-label={`${name} ${label}`}
-                    className="py-1 underline underline-offset-4 hover:bg-portfolio-yellow hover:text-portfolio-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
+                    className="whitespace-nowrap relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] py-1 underline underline-offset-4 hover:bg-portfolio-yellow hover:text-portfolio-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
                   >
                     {label}
                   </a>

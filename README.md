@@ -29,6 +29,10 @@ so the page scales fluidly below the design width while holding the composition.
 extended lettering in the project's style reference, the Cyberpunk: Edgerunners opening credits.
 This replaces the condensed Helvetica Neue cuts in the Figma file. Positions still follow the frame.
 
+**Phones.** Below 640px the headline and menu use their own larger scale, and links are at least
+44px tall for touch. Full-height pages use `.min-h-viewport` rather than `min-h-screen`, so a
+phone browser's toolbar doesn't cover the bottom of the page.
+
 **Motion.** `Wallpaper.tsx` draws a 12 second loop on a canvas at 12 drawings a second. Timings
 and shapes are the constants at the top of `wallpaperScene.ts`. With `prefers-reduced-motion` the
 wallpaper shows one still and the marquee stops. Section pages snap their title and opening line

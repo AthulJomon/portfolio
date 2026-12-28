@@ -5,8 +5,9 @@ import { NAV_ITEMS } from './NavLinks';
 
 const SITE_TITLE = 'athul jomon';
 
+// The after: box widens the touch target to 44px without growing the hover strip.
 const headerLinkClasses =
-  'py-2 underline-offset-4 hover:bg-portfolio-black hover:text-portfolio-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-portfolio-black';
+  "whitespace-nowrap relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] py-2 underline-offset-4 hover:bg-portfolio-black hover:text-portfolio-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-portfolio-black";
 
 interface SectionPageProps {
   title: string;
@@ -33,17 +34,17 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
   }, [title]);
 
   return (
-    <main className="flex min-h-screen w-full flex-col overflow-x-hidden bg-portfolio-black font-display">
+    <main className="flex min-h-viewport w-full flex-col overflow-x-hidden bg-portfolio-black font-display">
       <div
         className={`relative flex flex-col bg-portfolio-yellow text-portfolio-black ${
-          skyHeight === 'full' ? 'min-h-screen' : 'min-h-[min(78vh,90vw)]'
+          skyHeight === 'full' ? 'min-h-viewport' : 'min-h-[min(78vh,90vw)]'
         }`}
       >
-        <header className="flex items-baseline justify-between gap-4 px-[clamp(20px,3.26vw,47px)] pt-[clamp(12px,2vw,28px)] font-expanded text-[clamp(11px,3.6vw,15px)] leading-tight md:text-[clamp(15px,1.4vw,20px)]">
+        <header className="flex items-baseline justify-between gap-3 px-[clamp(20px,3.26vw,47px)] pt-[clamp(12px,2vw,28px)] font-expanded text-[clamp(12.5px,3.6vw,15px)] leading-tight md:text-[clamp(15px,1.4vw,20px)]">
           <Link to="/" className={`font-black italic ${headerLinkClasses}`}>
             {SITE_TITLE}
           </Link>
-          <nav aria-label="Sections" className="flex gap-[clamp(12px,2vw,32px)] font-black italic">
+          <nav aria-label="Sections" className="flex gap-[clamp(9px,2vw,32px)] font-black italic">
             {NAV_ITEMS.map(({ label, to }) => (
               <NavLink
                 key={to}
