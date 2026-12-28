@@ -10,6 +10,13 @@ body {
 }
 
 @layer utilities {
+  /* 100vh on phones includes the area behind the browser's toolbar, which would
+     hide the bottom of the page. svh is the height that is always visible. */
+  .min-h-viewport {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
   /* Tailwind 3.2 has no font-stretch utility. Saira's width axis runs 50-125; at
      62 its words are as wide as the condensed Helvetica Neue in the design. */
   .font-condensed {
@@ -19,13 +26,6 @@ body {
   /* A wider cut for running text, where 62 gets hard to read. */
   .font-semicondensed {
     font-stretch: 87.5%;
-  }
-
-  /* 100vh on phones includes the area behind the browser's toolbar, which would
-     hide the bottom of the page. svh is the height that is always visible. */
-  .min-h-viewport {
-    min-height: 100vh;
-    min-height: 100svh;
   }
 }
 
