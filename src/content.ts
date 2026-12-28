@@ -167,6 +167,7 @@ export const about: {
   ],
   contacts: [
     { label: 'github', value: 'AthulJomon', href: 'https://github.com/AthulJomon' },
+    { label: 'email', value: 'athuljomon10@gmail.com', href: 'mailto:athuljomon10@gmail.com' },
     { label: 'linkedin', value: 'athul-jomon', href: 'https://www.linkedin.com/in/athul-jomon-949201239' },
   ],
 };

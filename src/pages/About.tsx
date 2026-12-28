@@ -36,7 +36,7 @@ const About: React.FC = () => (
       {about.contacts.map(({ label, value, href }) => (
         <div key={label} className="grid items-baseline gap-x-10 md:grid-cols-[1fr_4fr]">
           <dt className="font-bold font-semicondensed text-[clamp(16px,1.25vw,18px)]">{label}</dt>
-          <dd className="font-black italic font-condensed text-[clamp(32px,5.21vw,75px)] leading-tight">
+          <dd className="font-black italic font-condensed text-[clamp(20px,7vw,32px)] md:text-[clamp(32px,5.21vw,75px)] leading-tight">
             <a
               href={href}
               className="relative after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] underline decoration-2 underline-offset-8 hover:bg-portfolio-yellow hover:text-portfolio-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
