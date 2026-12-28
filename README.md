@@ -41,7 +41,8 @@ bottom edges are Archivo's descenders, not layout.
 ```
 src/
 ├── App.tsx                 routes
-├── content.ts              the words on /dev and /about; [brackets] mark sample text
+├── content.ts              the words on the section pages; [brackets] mark sample text
+├── navItems.json           the four sections: nav links, routes and emitted pages
 ├── index.css               Tailwind + font width utilities + reduced-motion guard
 ├── components/
 │   ├── Landscape.tsx       the horizon image
@@ -51,15 +52,21 @@ src/
 └── pages/
     ├── About.tsx           bio and contact
     ├── Dev.tsx             projects
+    ├── Etc.tsx             3D experiments
     ├── Home.tsx            the Figma frame
-    └── Placeholder.tsx     stub for /usr and /etc
+    ├── NotFound.tsx        catch-all for unknown addresses
+    └── Placeholder.tsx     stub for /usr
 ```
 
-The Figma file only specifies the landing frame. `/dev` and `/about` extend its picture rather
-than follow a design of their own, and `Placeholder.tsx` exists purely so `/usr` and `/etc`
-resolve. Replace it as each section gets designed.
+The Figma file only specifies the landing frame. `/dev`, `/etc` and `/about` extend its
+picture rather than follow a design of their own, and `Placeholder.tsx` exists purely so `/usr`
+resolves. Replace it when that section gets designed.
 
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and publishes to
 GitHub Pages.
+
+Pages has no SPA rewrite, so `npm run build` ends with `scripts/emit-route-pages.js`, which
+copies the built `index.html` to a page for each route in `src/navItems.json`. Those routes load
+directly with a 200; any other address gets `404.html` and a 404.

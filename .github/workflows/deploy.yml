@@ -32,10 +32,6 @@ jobs:
         env:
           CI: true
 
-      # GitHub Pages has no SPA rewrite, so a deep link like /about would 404 on
-      # reload. Serving the same shell as 404.html hands the URL to React Router.
-      - run: cp build/index.html build/404.html
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build

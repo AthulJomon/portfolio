@@ -1,0 +1,6 @@
+[
+  { "label": "/dev", "to": "/dev" },
+  { "label": "/usr", "to": "/usr" },
+  { "label": "/etc", "to": "/etc" },
+  { "label": "/about", "to": "/about" }
+]

@@ -3,8 +3,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
 import Dev from './pages/Dev';
+import Etc from './pages/Etc';
+import NotFound from './pages/NotFound';
 import Placeholder from './pages/Placeholder';
-import { NAV_ITEMS } from './components/NavLinks';
 
 function App() {
   // Served from /portfolio on GitHub Pages, from / in development.
@@ -14,11 +15,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/dev" element={<Dev />} />
+        <Route path="/etc" element={<Etc />} />
         <Route path="/about" element={<About />} />
         {/* Not designed yet — see Placeholder. */}
-        {NAV_ITEMS.filter(({ to }) => to !== '/dev' && to !== '/about').map(({ label, to }) => (
-          <Route key={to} path={to} element={<Placeholder title={label} />} />
-        ))}
+        <Route path="/usr" element={<Placeholder title="/usr" />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );
