@@ -25,16 +25,14 @@ marquee animation, not two separate screens.
 Layout offsets are expressed as ratios of the 1440×1024 frame and type is set with `clamp()`,
 so the page scales fluidly below the design width while holding the composition.
 
-**Typography.** The design specifies Helvetica Neue Condensed Bold and Helvetica Neue 97 Black
-Condensed Oblique — licensed desktop faces with no web distribution. Archivo's variable font
-substitutes for both: one family carrying a width axis (`wdth` 62–125), weights 100–900, and
-true italics, so the oblique is real rather than a CSS skew.
+**Typography.** Tektur, a techno face with chopped corners, at its narrowest width
+(`.font-condensed`, 75%): weight 900 for the headline and links, 700 for small text. It replaces the
+condensed Helvetica Neue in the Figma file. All type is slanted; Tektur has no italic, so browsers
+slant the upright.
 
-**Fidelity.** Verified against the Figma render at 1440×1024: all seven vertical landmarks
-(marquee, the four nav items, horizon) land within 0px. Remaining 1–2px differences on glyph
-bottom edges are Archivo's descenders, not layout.
-
-**Motion.** The marquee respects `prefers-reduced-motion`.
+**Motion.** `Wallpaper.tsx` is a 12 second SVG loop at 12 drawings a second, so it stays sharp at
+any zoom. The figure and hills in `landscapeArt.ts` are traced from `public/landscape.png`. With
+`prefers-reduced-motion` the wallpaper shows one still and the marquee stops.
 
 ## Structure
 
@@ -45,7 +43,9 @@ src/
 ├── index.css               Tailwind + .font-condensed utility + reduced-motion guard
 ├── components/
 │   ├── Marquee.tsx         seamless infinite headline
-│   └── NavLinks.tsx        /dev /usr /etc /about
+│   ├── NavLinks.tsx        /dev /usr /etc /about
+│   ├── Wallpaper.tsx       animated SVG backdrop
+│   └── landscapeArt.ts     the figure and hills as vector shapes
 └── pages/
     ├── Home.tsx            the Figma frame
     ├── NotFound.tsx        catch-all for unknown addresses

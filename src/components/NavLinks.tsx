@@ -10,7 +10,7 @@ import navItems from '../navItems.json';
  */
 export const NAV_ITEMS = navItems;
 
-/** Shared type treatment: Helvetica Neue 97 Black Condensed Oblique at 60px. */
+/** Shared type treatment: Tektur Black at its narrowest, slanted, 60px on the frame. */
 export const navTypeClasses =
   'font-display font-black italic font-condensed text-portfolio-black text-[clamp(24px,4.17vw,60px)] leading-[1.2167]';
 
@@ -26,7 +26,7 @@ const NavLinks: React.FC<NavLinksProps> = ({ className = '' }) => (
         to={to}
         // Hover and focus states aren't specified in the design — kept minimal so
         // the links stay operable and keyboard-visible without inventing styling.
-        className={`${navTypeClasses} transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-black`}
+        className={`${navTypeClasses} hover:bg-portfolio-black hover:text-portfolio-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-black`}
       >
         {label}
       </Link>
