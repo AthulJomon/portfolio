@@ -16,6 +16,12 @@ body {
     min-height: 100vh;
     min-height: 100svh;
   }
+
+  /* Tailwind 3.2 has no font-stretch utility. Saira's width axis runs 50-125; at
+     62 its words are as wide as the condensed Helvetica Neue in the design. */
+  .font-condensed {
+    font-stretch: 62%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
