@@ -1,11 +1,10 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import About from './pages/About';
 import Dev from './pages/Dev';
 import Etc from './pages/Etc';
 import NotFound from './pages/NotFound';
-import Usr from './pages/Usr';
 
 function App() {
   // Served from /portfolio on GitHub Pages, from / in development.
@@ -17,7 +16,8 @@ function App() {
         <Route path="/dev" element={<Dev />} />
         <Route path="/etc" element={<Etc />} />
         <Route path="/about" element={<About />} />
-        <Route path="/usr" element={<Usr />} />
+        {/* /usr was folded into /about; this keeps old links working. */}
+        <Route path="/usr" element={<Navigate to="/about" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
