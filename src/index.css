@@ -9,17 +9,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  /* Tailwind 3.2 has no font-stretch utility. Archivo's variable width axis runs
-     62-125; 125 is its widest cut and matches the heavy extended lettering in the
-     style reference. font-variation-settings drives the variable font,
-     font-stretch is the fallback for browsers resolving a static instance. */
-  .font-expanded {
-    font-stretch: 125%;
-    font-variation-settings: 'wdth' 125;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;

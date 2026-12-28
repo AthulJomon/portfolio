@@ -10,9 +10,9 @@ import navItems from '../navItems.json';
  */
 export const NAV_ITEMS = navItems;
 
-/** Shared type treatment: the widest, heaviest Archivo italic, 60px on the frame. */
+/** Shared type treatment: Tektur at its heaviest, 60px on the frame. */
 export const navTypeClasses =
-  'font-display font-black italic font-expanded text-portfolio-black text-[clamp(24px,4.17vw,60px)] leading-[1.2167]';
+  'font-display font-black text-portfolio-black text-[clamp(24px,4.17vw,60px)] leading-[1.2167]';
 
 interface NavLinksProps {
   className?: string;

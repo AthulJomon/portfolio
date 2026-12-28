@@ -16,7 +16,7 @@ const Placeholder: React.FC<PlaceholderProps> = ({ title }) => (
     <h1 className={navTypeClasses}>{title}</h1>
     <Link
       to="/"
-      className="font-display font-bold font-expanded text-portfolio-black text-[clamp(16px,1.6vw,24px)] underline underline-offset-4 hover:opacity-70"
+      className="font-display font-bold text-portfolio-black text-[clamp(16px,1.6vw,24px)] underline underline-offset-4 hover:opacity-70"
     >
       back
     </Link>
