@@ -25,9 +25,9 @@ marquee animation, not two separate screens.
 Layout offsets are expressed as ratios of the 1440×1024 frame and type is set with `clamp()`,
 so the page scales fluidly below the design width while holding the composition.
 
-**Typography.** Tektur, a techno face with chopped corners: weight 900 for the headline and links,
-700 for small text. It replaces the Helvetica Neue cuts in the Figma file. Positions still follow
-the frame.
+**Typography.** Saira, a squared techno face, at 62% width (`.font-condensed`). It stands in for the
+condensed Helvetica Neue in the Figma file, which has no web distribution, and sets words at almost
+the same width. The headline is upright at weight 800 and the links are italic at 900.
 
 **Phones.** Below 640px the headline and menu use their own larger scale, and links are at least
 44px tall for touch. Full-height pages use `.min-h-viewport` rather than `min-h-screen`, so a
@@ -46,7 +46,7 @@ src/
 ├── App.tsx                 routes
 ├── content.ts              the words on the section pages; [brackets] mark sample text
 ├── navItems.json           the four sections: nav links, routes and emitted pages
-├── index.css               Tailwind + reduced-motion guard
+├── index.css               Tailwind + .font-condensed utility + reduced-motion guard
 ├── components/
 │   ├── Marquee.tsx         seamless infinite headline
 │   ├── NavLinks.tsx        /dev /usr /etc /about

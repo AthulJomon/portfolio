@@ -9,12 +9,12 @@ import { navTypeClasses } from '../components/NavLinks';
 const NotFound: React.FC = () => (
   <main className="flex min-h-viewport w-full flex-col items-start justify-center gap-4 bg-portfolio-yellow px-[clamp(20px,3.26vw,47px)]">
     <h1 className={navTypeClasses}>/404</h1>
-    <p className="font-display font-bold text-portfolio-black text-[clamp(16px,1.6vw,24px)]">
+    <p className="font-display font-bold font-condensed text-portfolio-black text-[clamp(16px,1.6vw,24px)]">
       there is no page at this address
     </p>
     <Link
       to="/"
-      className="-my-2.5 py-2.5 font-display font-bold text-portfolio-black text-[clamp(16px,1.6vw,24px)] underline underline-offset-4 hover:opacity-70"
+      className="-my-2.5 py-2.5 font-display font-bold font-condensed text-portfolio-black text-[clamp(16px,1.6vw,24px)] underline underline-offset-4 hover:opacity-70"
     >
       back to home
     </Link>

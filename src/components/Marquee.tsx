@@ -29,12 +29,12 @@ const Marquee: React.FC<MarqueeProps> = ({
       <div className="flex w-max animate-marquee max-sm:[animation-duration:36s]">
         {/* 75px on the 1440px frame → 5.21vw. Phones get larger type than that ratio
             gives, and a slower loop so the words stay readable on a narrow screen. */}
-        <span className="font-display font-black whitespace-pre text-portfolio-black text-[clamp(40px,12vw,48px)] sm:text-[clamp(44px,5.21vw,75px)] leading-none">
+        <span className="font-display font-extrabold font-condensed whitespace-pre text-portfolio-black text-[clamp(40px,12vw,48px)] sm:text-[clamp(44px,5.21vw,75px)] leading-none">
           {group}
         </span>
         <span
           aria-hidden="true"
-          className="font-display font-black whitespace-pre text-portfolio-black text-[clamp(40px,12vw,48px)] sm:text-[clamp(44px,5.21vw,75px)] leading-none"
+          className="font-display font-extrabold font-condensed whitespace-pre text-portfolio-black text-[clamp(40px,12vw,48px)] sm:text-[clamp(44px,5.21vw,75px)] leading-none"
         >
           {group}
         </span>
