@@ -25,17 +25,17 @@ marquee animation, not two separate screens.
 Layout offsets are expressed as ratios of the 1440×1024 frame and type is set with `clamp()`,
 so the page scales fluidly below the design width while holding the composition.
 
-**Typography.** Archivo's widest, heaviest italic (`wdth` 125, weight 900), chosen to match the
-extended lettering in the project's style reference, the Cyberpunk: Edgerunners opening credits.
-This replaces the condensed Helvetica Neue cuts in the Figma file. Positions still follow the frame.
+**Typography.** Tektur, a techno face with chopped corners: weight 900 for the headline and links,
+700 for small text. It replaces the Helvetica Neue cuts in the Figma file. Positions still follow
+the frame.
 
 **Phones.** Below 640px the headline and menu use their own larger scale, and links are at least
 44px tall for touch. Full-height pages use `.min-h-viewport` rather than `min-h-screen`, so a
 phone browser's toolbar doesn't cover the bottom of the page.
 
-**Motion.** `Wallpaper.tsx` draws a 12 second loop on a canvas at 12 drawings a second. Timings
-and shapes are the constants at the top of `wallpaperScene.ts`. With `prefers-reduced-motion` the
-wallpaper shows one still and the marquee stops.
+**Motion.** `Wallpaper.tsx` is a 12 second SVG loop at 12 drawings a second, so it stays sharp at
+any zoom. The figure and hills in `landscapeArt.ts` are traced from `public/landscape.png`. With
+`prefers-reduced-motion` the wallpaper shows one still and the marquee stops.
 
 ## Structure
 
@@ -43,12 +43,12 @@ wallpaper shows one still and the marquee stops.
 src/
 ├── App.tsx                 routes
 ├── navItems.json           the four sections: nav links, routes and emitted pages
-├── index.css               Tailwind + .font-expanded utility + reduced-motion guard
+├── index.css               Tailwind + reduced-motion guard
 ├── components/
 │   ├── Marquee.tsx         seamless infinite headline
 │   ├── NavLinks.tsx        /dev /usr /etc /about
-│   ├── Wallpaper.tsx       canvas backdrop: sizing, clock, reduced motion
-│   └── wallpaperScene.ts   what the wallpaper draws at each moment
+│   ├── Wallpaper.tsx       animated SVG backdrop
+│   └── landscapeArt.ts     the figure and hills as vector shapes
 └── pages/
     ├── Home.tsx            the Figma frame
     ├── NotFound.tsx        catch-all for unknown addresses
