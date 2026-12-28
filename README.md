@@ -55,17 +55,16 @@ src/
 │   ├── Wallpaper.tsx       animated SVG backdrop
 │   └── landscapeArt.ts     the figure and hills as vector shapes
 └── pages/
-    ├── About.tsx           bio and contact
+    ├── About.tsx           bio, work, education and contact
     ├── Dev.tsx             projects
     ├── Etc.tsx             3D experiments
     ├── Home.tsx            the Figma frame
     ├── NotFound.tsx        catch-all for unknown addresses
-    └── Placeholder.tsx     stub for /usr
+    └── Usr.tsx             skills and certifications
 ```
 
-The Figma file only specifies the landing frame. `/dev`, `/etc` and `/about` extend its
-picture rather than follow a design of their own, and `Placeholder.tsx` exists purely so `/usr`
-resolves. Replace it when that section gets designed.
+The Figma file only specifies the landing frame. The section pages extend its
+picture rather than follow a design of their own.
 
 ## Deployment
 

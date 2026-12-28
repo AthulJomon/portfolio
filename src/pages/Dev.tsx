@@ -17,7 +17,7 @@ const Dev: React.FC = () => (
           <div className="max-w-[46ch] font-semicondensed text-[clamp(16px,1.25vw,18px)] font-medium leading-normal">
             <p>{summary}</p>
             <p className="mt-3 font-bold">
-              {stack}, {year}
+              {year ? `${stack}, ${year}` : stack}
             </p>
             {links.length > 0 && (
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-4 font-bold">

@@ -13,7 +13,7 @@ export interface ProjectLink {
 
 export interface Project {
   name: string;
-  year: string;
+  year?: string;
   summary: string;
   stack: string;
   links: ProjectLink[];
@@ -29,6 +29,13 @@ export const dev: { intro: string; projects: Project[] } = {
         'The site you are on. Designed in Figma, with type and layout that scale with the window.',
       stack: 'React, TypeScript, Tailwind CSS',
       links: [{ label: 'source', href: 'https://github.com/AthulJomon/portfolio' }],
+    },
+    {
+      name: 'ride matching',
+      summary:
+        'A distributed simulator that matches riders with drivers, load-tested with Locust at more than 500 requests a second.',
+      stack: 'Python, Redis, Flask, Docker, Locust',
+      links: [],
     },
     {
       name: 'therapX',
@@ -99,12 +106,67 @@ export const etc: { intro: string; renders: Render[] } = {
   ],
 };
 
-export const about: { lead: string; body: string; contacts: { label: string; value: string; href?: string }[] } = {
-  lead: 'i’m athul jomon. [one line on what you do and where you are based.]',
-  body: '[A short paragraph in your own voice: how you got here, what you like working on, and what you are looking for next.]',
+export interface Skills {
+  label: string;
+  items: string[];
+}
+
+export const usr: { intro: string; skills: Skills[]; certifications: string[] } = {
+  intro: 'what i work with.',
+  skills: [
+    { label: 'languages', items: ['Python', 'C++', 'SQL', 'JavaScript', 'C', 'HTML', 'CSS'] },
+    { label: 'frameworks and tools', items: ['Flask', 'Redis', 'PostgreSQL', 'Docker', 'Git', 'Hugging Face'] },
+    { label: 'testing and delivery', items: ['REST APIs', 'Unit testing', 'Locust', 'GitHub Actions'] },
+    { label: 'aws', items: ['EC2', 'S3', 'Lambda', 'IAM', 'VPC', 'CloudFormation'] },
+  ],
+  certifications: [
+    'AWS Machine Learning Foundations',
+    'AWS Academy Cloud Architecting',
+    'AI-ML Virtual Internship, AICTE NEAT',
+    'TensorFlow Custom Models, DeepLearning.AI',
+    '5-star HackerRank badges in Python, C++, SQL and Problem Solving',
+  ],
+};
+
+export interface Post {
+  title: string;
+  place: string;
+  dates: string;
+  summary: string;
+}
+
+export const about: {
+  lead: string;
+  body: string;
+  history: Post[];
+  contacts: { label: string; value: string; href: string }[];
+} = {
+  lead: 'i’m athul jomon. i build backend and full-stack software in bangalore.',
+  body: 'I’m an associate software engineer at Accenture, where I automate client work, manage an engineering lab and pitch products to visiting clients. Before that I studied computer science at SRM in Chennai and helped found its game developers club.',
+  history: [
+    {
+      title: 'associate software engineer',
+      place: 'Accenture',
+      dates: 'Sep 2024 to now',
+      summary:
+        'Cut manual effort by 25% by automating client processes with PowerApps, and reporting time by 40% with Microsoft Copilot.',
+    },
+    {
+      title: 'industryX intern',
+      place: 'Accenture',
+      dates: 'Feb to Jun 2024',
+      summary:
+        'Built synthetic data pipelines with SDV that grew training data by 1.4 to 2 times, and checked the results against real data.',
+    },
+    {
+      title: 'b.tech, computer science',
+      place: 'SRM Institute of Science and Technology, Chennai',
+      dates: '2020 to 2024',
+      summary: 'Graduated with a CGPA of 9.18 out of 10. Member of the ACM student chapter.',
+    },
+  ],
   contacts: [
     { label: 'github', value: 'AthulJomon', href: 'https://github.com/AthulJomon' },
-    { label: 'email', value: '[public email address]' },
-    { label: 'linkedin', value: '[profile link]' },
+    { label: 'linkedin', value: 'athul-jomon', href: 'https://www.linkedin.com/in/athul-jomon-949201239' },
   ],
 };

@@ -5,7 +5,7 @@ import About from './pages/About';
 import Dev from './pages/Dev';
 import Etc from './pages/Etc';
 import NotFound from './pages/NotFound';
-import Placeholder from './pages/Placeholder';
+import Usr from './pages/Usr';
 
 function App() {
   // Served from /portfolio on GitHub Pages, from / in development.
@@ -17,8 +17,7 @@ function App() {
         <Route path="/dev" element={<Dev />} />
         <Route path="/etc" element={<Etc />} />
         <Route path="/about" element={<About />} />
-        {/* Not designed yet — see Placeholder. */}
-        <Route path="/usr" element={<Placeholder title="/usr" />} />
+        <Route path="/usr" element={<Usr />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
