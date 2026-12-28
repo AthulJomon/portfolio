@@ -41,17 +41,23 @@ bottom edges are Archivo's descenders, not layout.
 ```
 src/
 ├── App.tsx                 routes
-├── index.css               Tailwind + .font-condensed utility + reduced-motion guard
+├── content.ts              the words on /dev and /about; [brackets] mark sample text
+├── index.css               Tailwind + font width utilities + reduced-motion guard
 ├── components/
+│   ├── Landscape.tsx       the horizon image
 │   ├── Marquee.tsx         seamless infinite headline
-│   └── NavLinks.tsx        /dev /usr /etc /about
+│   ├── NavLinks.tsx        /dev /usr /etc /about
+│   └── SectionPage.tsx     shared frame: title on the horizon, content below ground
 └── pages/
+    ├── About.tsx           bio and contact
+    ├── Dev.tsx             projects
     ├── Home.tsx            the Figma frame
-    └── Placeholder.tsx     stub for the four sections
+    └── Placeholder.tsx     stub for /usr and /etc
 ```
 
-`Placeholder.tsx` is not from the Figma — the file only specifies the landing frame, so it
-exists purely so the nav links resolve. Replace it as each section gets designed.
+The Figma file only specifies the landing frame. `/dev` and `/about` extend its picture rather
+than follow a design of their own, and `Placeholder.tsx` exists purely so `/usr` and `/etc`
+resolve. Replace it as each section gets designed.
 
 ## Deployment
 

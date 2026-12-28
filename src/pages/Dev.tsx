@@ -1,0 +1,43 @@
+import React from 'react';
+import SectionPage from '../components/SectionPage';
+import { dev } from '../content';
+
+const Dev: React.FC = () => (
+  <SectionPage
+    title="/dev"
+    skyHeight="short"
+    sky={
+      <p className="font-bold font-condensed text-[clamp(28px,3.6vw,52px)] leading-[1.1]">{dev.intro}</p>
+    }
+  >
+    <ul className="flex flex-col gap-[clamp(48px,6vw,88px)]">
+      {dev.projects.map(({ name, year, summary, stack, links }) => (
+        <li key={name} className="grid gap-x-10 gap-y-4 md:grid-cols-[3fr_2fr]">
+          <h2 className="font-bold font-condensed text-[clamp(48px,8vw,115px)] leading-[0.9]">{name}</h2>
+          <div className="max-w-[46ch] font-semicondensed text-[clamp(16px,1.25vw,18px)] leading-normal">
+            <p>{summary}</p>
+            <p className="mt-3 font-bold">
+              {stack}, {year}
+            </p>
+            {links.length > 0 && (
+              <p className="mt-3 flex gap-5 font-bold">
+                {links.map(({ label, href }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    aria-label={`${name} ${label}`}
+                    className="py-1 underline underline-offset-4 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </SectionPage>
+);
+
+export default Dev;

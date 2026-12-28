@@ -18,6 +18,12 @@ body {
     font-stretch: 62%;
     font-variation-settings: 'wdth' 62;
   }
+
+  /* A wider cut of the same axis for running text, where 62 gets hard to read. */
+  .font-semicondensed {
+    font-stretch: 85%;
+    font-variation-settings: 'wdth' 85;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
