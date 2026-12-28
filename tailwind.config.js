@@ -20,7 +20,7 @@ module.exports = {
         'portfolio-black': '#000000',
       },
       fontFamily: {
-        display: ['Archivo', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['Tektur', 'Arial', 'sans-serif'],
       },
       keyframes: {
         'snap-in': snapIn,

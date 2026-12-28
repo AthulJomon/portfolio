@@ -6,14 +6,36 @@
     <meta name="theme-color" content="#F2E900" />
     <meta name="description" content="this is a portfolio of athul jomon" />
 
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+
     <!--
-      Archivo's variable font: one family carrying a width axis (wdth 62-125),
-      weights 100-900 and true italics. The site uses its widest, heaviest italic.
+      Link previews need absolute URLs, and %PUBLIC_URL% builds to just "/portfolio".
+      If the site moves, update these alongside "homepage" in package.json.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://athuljomon.github.io/portfolio/" />
+    <meta property="og:title" content="athul jomon" />
+    <meta property="og:description" content="this is a portfolio of athul jomon" />
+    <meta property="og:image" content="https://athuljomon.github.io/portfolio/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="this is a portfolio of athul jomon, in black on yellow above a dark horizon with a lone figure"
+    />
+    <!-- Title, description, image and alt text fall back to the og: tags above. -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      Tektur: a techno face with chopped corners. The site uses weights 700 and 900.
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Tektur:wght@700;900&display=swap"
       rel="stylesheet"
     />
 

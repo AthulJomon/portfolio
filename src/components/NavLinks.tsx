@@ -11,11 +11,11 @@ import navItems from '../navItems.json';
 export const NAV_ITEMS = navItems;
 
 /**
- * Shared type treatment: the widest, heaviest Archivo italic, 60px on the frame.
- * Phones get their own scale, since 4.17vw of a phone is too small to read.
+ * Shared type treatment: Tektur at its heaviest, 60px on the frame. Phones get
+ * their own scale, since 4.17vw of a phone is too small to read.
  */
 export const navTypeClasses =
-  'font-display font-black italic font-expanded text-portfolio-black text-[clamp(32px,9vw,38px)] sm:text-[clamp(32px,4.17vw,60px)] leading-[1.2167]';
+  'font-display font-black text-portfolio-black text-[clamp(34px,10vw,40px)] sm:text-[clamp(34px,4.17vw,60px)] leading-[1.2167]';
 
 interface NavLinksProps {
   className?: string;

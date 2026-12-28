@@ -13,10 +13,9 @@ const Home: React.FC = () => (
 
     {/* Headline ink starts at y=151 of 1024 → 13.96%. Offset is measured from the
         rendered frame rather than the node's y=133, since the gap between a text
-        node's box and its cap height differs between Helvetica Neue and Archivo.
-        The solid band keeps the words readable while the wallpaper moves.
+        node's box and its cap height differs between Helvetica Neue and Tektur.
         A phone held sideways has no height to spare, so it moves up there. */}
-    <Marquee className="absolute inset-x-0 top-[13.96%] bg-portfolio-yellow [@media(max-height:400px)]:top-4" />
+    <Marquee className="absolute inset-x-0 top-[13.96%] [@media(max-height:400px)]:top-3" />
 
     {/* The stack is anchored to the bottom of the frame rather than the top, so
         it stays clear of the horizon at any viewport height. Left x=47 of 1440.
