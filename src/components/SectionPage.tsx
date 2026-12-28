@@ -61,10 +61,14 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
           <div className="animate-snap-in px-[clamp(20px,3.26vw,47px)] pb-10 pt-[clamp(32px,5vw,72px)]">{sky}</div>
 
           {/* The wallpaper's ground line is 68.9/1250 of its width above the bottom, and it
-              is never under 875px wide. Saira's baseline sits about 0.16em above the bottom of a
+              is never under 875px wide. Tektur's baseline sits about 0.16em above the bottom of a
               leading-none box. The margin puts one on the other, so the letters stand on
-              the horizon. */}
-          <h1 className="mb-[calc(max(5.51vw,48.2px)-0.16em)] mt-auto animate-snap-in whitespace-nowrap pl-[clamp(20px,3.26vw,47px)] text-[28vw] font-black italic leading-none font-condensed md:text-[24vw]">
+              the horizon. A long name is set smaller on phones, to end before the figure. */}
+          <h1
+            className={`mb-[calc(max(5.51vw,48.2px)-0.16em)] mt-auto animate-snap-in whitespace-nowrap pl-[clamp(20px,3.26vw,47px)] font-black italic leading-none font-condensed md:text-[24vw] ${
+              title.length > 5 ? 'text-[19vw]' : 'text-[28vw]'
+            }`}
+          >
             {title}
           </h1>
         </div>
