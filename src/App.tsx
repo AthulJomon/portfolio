@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 import Placeholder from './pages/Placeholder';
 import { NAV_ITEMS } from './components/NavLinks';
 
@@ -15,6 +16,7 @@ function App() {
         {NAV_ITEMS.map(({ label, to }) => (
           <Route key={to} path={to} element={<Placeholder title={label} />} />
         ))}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );
