@@ -47,6 +47,7 @@ src/
 │   └── NavLinks.tsx        /dev /usr /etc /about
 └── pages/
     ├── Home.tsx            the Figma frame
+    ├── NotFound.tsx        catch-all for unknown addresses
     └── Placeholder.tsx     stub for the four sections
 ```
 
