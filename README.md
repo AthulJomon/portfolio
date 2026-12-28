@@ -30,6 +30,10 @@ so the page scales fluidly below the design width while holding the composition.
 condensed Helvetica Neue in the Figma file. All type is slanted; Tektur has no italic, so browsers
 slant the upright.
 
+**Phones.** Below 640px the headline and menu use their own larger scale, and links are at least
+44px tall for touch. Full-height pages use `.min-h-viewport` rather than `min-h-screen`, so a
+phone browser's toolbar doesn't cover the bottom of the page.
+
 **Motion.** `Wallpaper.tsx` is a 12 second SVG loop at 12 drawings a second, so it stays sharp at
 any zoom. The figure and hills in `landscapeArt.ts` are traced from `public/landscape.png`. With
 `prefers-reduced-motion` the wallpaper shows one still and the marquee stops.
