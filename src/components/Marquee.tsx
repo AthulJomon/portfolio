@@ -28,12 +28,12 @@ const Marquee: React.FC<MarqueeProps> = ({
     <div className={`w-full overflow-hidden ${className}`}>
       <div className="flex w-max animate-marquee will-change-transform">
         {/* 75px on the 1440px frame → 5.21vw */}
-        <span className="font-display font-bold font-condensed whitespace-pre text-portfolio-black text-[clamp(28px,5.21vw,75px)] leading-none">
+        <span className="font-display font-black italic font-expanded whitespace-pre text-portfolio-black text-[clamp(28px,5.21vw,75px)] leading-none">
           {group}
         </span>
         <span
           aria-hidden="true"
-          className="font-display font-bold font-condensed whitespace-pre text-portfolio-black text-[clamp(28px,5.21vw,75px)] leading-none"
+          className="font-display font-black italic font-expanded whitespace-pre text-portfolio-black text-[clamp(28px,5.21vw,75px)] leading-none"
         >
           {group}
         </span>

@@ -25,16 +25,13 @@ marquee animation, not two separate screens.
 Layout offsets are expressed as ratios of the 1440×1024 frame and type is set with `clamp()`,
 so the page scales fluidly below the design width while holding the composition.
 
-**Typography.** The design specifies Helvetica Neue Condensed Bold and Helvetica Neue 97 Black
-Condensed Oblique — licensed desktop faces with no web distribution. Archivo's variable font
-substitutes for both: one family carrying a width axis (`wdth` 62–125), weights 100–900, and
-true italics, so the oblique is real rather than a CSS skew.
+**Typography.** Archivo's widest, heaviest italic (`wdth` 125, weight 900), chosen to match the
+extended lettering in the project's style reference, the Cyberpunk: Edgerunners opening credits.
+This replaces the condensed Helvetica Neue cuts in the Figma file. Positions still follow the frame.
 
-**Fidelity.** Verified against the Figma render at 1440×1024: all seven vertical landmarks
-(marquee, the four nav items, horizon) land within 0px. Remaining 1–2px differences on glyph
-bottom edges are Archivo's descenders, not layout.
-
-**Motion.** The marquee respects `prefers-reduced-motion`.
+**Motion.** `Wallpaper.tsx` draws a 12 second loop on a canvas at 12 drawings a second. Timings
+and shapes are the constants at the top of `wallpaperScene.ts`. With `prefers-reduced-motion` the
+wallpaper shows one still and the marquee stops.
 
 ## Structure
 
@@ -42,10 +39,12 @@ bottom edges are Archivo's descenders, not layout.
 src/
 ├── App.tsx                 routes
 ├── navItems.json           the four sections: nav links, routes and emitted pages
-├── index.css               Tailwind + .font-condensed utility + reduced-motion guard
+├── index.css               Tailwind + .font-expanded utility + reduced-motion guard
 ├── components/
 │   ├── Marquee.tsx         seamless infinite headline
-│   └── NavLinks.tsx        /dev /usr /etc /about
+│   ├── NavLinks.tsx        /dev /usr /etc /about
+│   ├── Wallpaper.tsx       canvas backdrop: sizing, clock, reduced motion
+│   └── wallpaperScene.ts   what the wallpaper draws at each moment
 └── pages/
     ├── Home.tsx            the Figma frame
     ├── NotFound.tsx        catch-all for unknown addresses
