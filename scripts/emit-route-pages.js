@@ -12,10 +12,13 @@ const fs = require('fs');
 const path = require('path');
 const navItems = require('../src/navItems.json');
 
+// /usr has left the menu, but App.tsx still sends its old links to /about.
+const routes = [...navItems.map(({ to }) => to), '/usr'];
+
 const buildDir = path.join(__dirname, '..', 'build');
 const shell = path.join(buildDir, 'index.html');
 
-for (const { to } of navItems) {
+for (const to of routes) {
   const route = path.join(buildDir, to);
   fs.mkdirSync(route, { recursive: true });
   fs.copyFileSync(shell, `${route}.html`);
@@ -24,4 +27,4 @@ for (const { to } of navItems) {
 
 fs.copyFileSync(shell, path.join(buildDir, '404.html'));
 
-console.log(`Emitted pages for ${navItems.map(({ to }) => to).join(', ')} and 404.html`);
+console.log(`Emitted pages for ${routes.join(', ')} and 404.html`);

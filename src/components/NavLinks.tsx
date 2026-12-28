@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import navItems from '../navItems.json';
 
 /**
- * Order follows the frame's y-coordinates (604 / 677 / 750 / 823), not the Figma
- * layer-tree order, which lists /etc before /usr.
+ * The Figma frame has a fourth item, /usr, between /dev and /etc. Its content now
+ * lives on /about.
  *
  * The list is JSON so scripts/emit-route-pages.js can emit a page for each route.
  */
@@ -13,7 +13,7 @@ export const NAV_ITEMS = navItems;
 /**
  * Shared type treatment: Tektur Black at its narrowest, slanted, 60px on the frame.
  * Phones get their own scale, since 4.17vw of a phone is too small to read. It
- * follows height too, so four links fit on a phone held sideways.
+ * follows height too, so the links fit on a phone held sideways.
  */
 export const navTypeClasses =
   'font-display font-black italic font-condensed text-portfolio-black text-[clamp(34px,min(11vw,11vh),44px)] sm:text-[clamp(34px,4.17vw,60px)] leading-[1.2167]';

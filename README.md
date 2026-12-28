@@ -46,25 +46,25 @@ Section pages snap their title and opening line in on the same clock: `snap-in` 
 src/
 ├── App.tsx                 routes
 ├── content.ts              the words on the section pages; [brackets] mark sample text
-├── navItems.json           the four sections: nav links, routes and emitted pages
+├── navItems.json           the three sections: nav links, routes and emitted pages
 ├── index.css               Tailwind + .font-condensed utility + reduced-motion guard
 ├── components/
 │   ├── Marquee.tsx         seamless infinite headline
-│   ├── NavLinks.tsx        /dev /usr /etc /about
+│   ├── NavLinks.tsx        /dev /etc /about
 │   ├── SectionPage.tsx     shared frame: title on the horizon, content below ground
 │   ├── Wallpaper.tsx       animated SVG backdrop
 │   └── landscapeArt.ts     the figure and hills as vector shapes
 └── pages/
-    ├── About.tsx           bio, work, education and contact
+    ├── About.tsx           bio, skills, work, education, certifications and contact
     ├── Dev.tsx             projects
     ├── Etc.tsx             3D experiments
     ├── Home.tsx            the Figma frame
-    ├── NotFound.tsx        catch-all for unknown addresses
-    └── Usr.tsx             skills and certifications
+    └── NotFound.tsx        catch-all for unknown addresses
 ```
 
 The Figma file only specifies the landing frame. The section pages extend its
-picture rather than follow a design of their own.
+picture rather than follow a design of their own. The frame's menu also has `/usr`; its content is
+on `/about`, and old `/usr` links redirect there.
 
 ## Deployment
 
@@ -72,5 +72,5 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and publ
 GitHub Pages.
 
 Pages has no SPA rewrite, so `npm run build` ends with `scripts/emit-route-pages.js`, which
-copies the built `index.html` to a page for each route in `src/navItems.json`. Those routes load
+copies the built `index.html` to a page for each route in `src/navItems.json`, plus `/usr`. Those routes load
 directly with a 200; any other address gets `404.html` and a 404.

@@ -111,23 +111,6 @@ export interface Skills {
   items: string[];
 }
 
-export const usr: { intro: string; skills: Skills[]; certifications: string[] } = {
-  intro: 'what i work with.',
-  skills: [
-    { label: 'languages', items: ['Python', 'C++', 'SQL', 'JavaScript', 'C', 'HTML', 'CSS'] },
-    { label: 'frameworks and tools', items: ['Flask', 'Redis', 'PostgreSQL', 'Docker', 'Git', 'Hugging Face'] },
-    { label: 'testing and delivery', items: ['REST APIs', 'Unit testing', 'Locust', 'GitHub Actions'] },
-    { label: 'aws', items: ['EC2', 'S3', 'Lambda', 'IAM', 'VPC', 'CloudFormation'] },
-  ],
-  certifications: [
-    'AWS Machine Learning Foundations',
-    'AWS Academy Cloud Architecting',
-    'AI-ML Virtual Internship, AICTE NEAT',
-    'TensorFlow Custom Models, DeepLearning.AI',
-    '5-star HackerRank badges in Python, C++, SQL and Problem Solving',
-  ],
-};
-
 export interface Post {
   title: string;
   place: string;
@@ -138,11 +121,19 @@ export interface Post {
 export const about: {
   lead: string;
   body: string;
+  skills: Skills[];
   history: Post[];
+  certifications: string[];
   contacts: { label: string; value: string; href: string }[];
 } = {
   lead: 'i’m athul jomon. i build backend and full-stack software in bangalore.',
   body: 'I’m an associate software engineer at Accenture, where I automate client work, manage an engineering lab and pitch products to visiting clients. Before that I studied computer science at SRM in Chennai and helped found its game developers club.',
+  skills: [
+    { label: 'languages', items: ['Python', 'C++', 'SQL', 'JavaScript', 'C', 'HTML', 'CSS'] },
+    { label: 'frameworks and tools', items: ['Flask', 'Redis', 'PostgreSQL', 'Docker', 'Git', 'Hugging Face'] },
+    { label: 'testing and delivery', items: ['REST APIs', 'Unit testing', 'Locust', 'GitHub Actions'] },
+    { label: 'aws', items: ['EC2', 'S3', 'Lambda', 'IAM', 'VPC', 'CloudFormation'] },
+  ],
   history: [
     {
       title: 'associate software engineer',
@@ -164,6 +155,13 @@ export const about: {
       dates: '2020 to 2024',
       summary: 'Graduated with a CGPA of 9.18 out of 10. Member of the ACM student chapter.',
     },
+  ],
+  certifications: [
+    'AWS Machine Learning Foundations',
+    'AWS Academy Cloud Architecting',
+    'AI-ML Virtual Internship, AICTE NEAT',
+    'TensorFlow Custom Models, DeepLearning.AI',
+    '5-star HackerRank badges in Python, C++, SQL and Problem Solving',
   ],
   contacts: [
     { label: 'github', value: 'AthulJomon', href: 'https://github.com/AthulJomon' },
