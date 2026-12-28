@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import Landscape from './Landscape';
 import { NAV_ITEMS } from './NavLinks';
+import Wallpaper from './Wallpaper';
 
 const SITE_TITLE = 'athul jomon';
 
@@ -40,11 +40,11 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
           skyHeight === 'full' ? 'min-h-viewport' : 'min-h-[min(78vh,90vw)]'
         }`}
       >
-        <header className="flex items-baseline justify-between gap-3 px-[clamp(20px,3.26vw,47px)] pt-[clamp(12px,2vw,28px)] font-expanded text-[clamp(12.5px,3.6vw,15px)] leading-tight md:text-[clamp(15px,1.4vw,20px)]">
+        <header className="flex items-baseline justify-between gap-3 px-[clamp(20px,3.26vw,47px)] pt-[clamp(12px,2vw,28px)] font-condensed text-[clamp(18px,1.95vw,28px)] leading-tight">
           <Link to="/" className={`font-black italic ${headerLinkClasses}`}>
             {SITE_TITLE}
           </Link>
-          <nav aria-label="Sections" className="flex gap-[clamp(9px,2vw,32px)] font-black italic">
+          <nav aria-label="Sections" className="flex gap-[clamp(12px,2vw,32px)] font-black italic">
             {NAV_ITEMS.map(({ label, to }) => (
               <NavLink
                 key={to}
@@ -60,16 +60,17 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
         <div className="flex grow flex-col">
           <div className="animate-snap-in px-[clamp(20px,3.26vw,47px)] pb-10 pt-[clamp(32px,5vw,72px)]">{sky}</div>
 
-          {/* The ground line is 5.42vw above the bottom of the landscape image, and
-              Archivo's baseline is 0.17em above the bottom of a leading-none box. The
-              margin puts one on the other, so the letters stand on the horizon. */}
-          <h1 className="mb-[calc(5.42vw-0.17em)] mt-auto animate-snap-in whitespace-nowrap pl-[clamp(20px,3.26vw,47px)] text-[19vw] font-black italic leading-none font-expanded">
+          {/* The wallpaper's ground line is 68.9/1250 of its width above the bottom, and it
+              is never under 875px wide. Saira's baseline sits about 0.16em above the bottom of a
+              leading-none box. The margin puts one on the other, so the letters stand on
+              the horizon. */}
+          <h1 className="mb-[calc(max(5.51vw,48.2px)-0.16em)] mt-auto animate-snap-in whitespace-nowrap pl-[clamp(20px,3.26vw,47px)] text-[28vw] font-black italic leading-none font-condensed md:text-[24vw]">
             {title}
           </h1>
         </div>
 
         {/* After the title, as on the landing page, so the hills pass in front of it. */}
-        <Landscape />
+        <Wallpaper />
       </div>
 
       <div className="px-[clamp(20px,3.26vw,47px)] pb-[clamp(56px,8vw,120px)] pt-[clamp(32px,5vw,72px)] text-portfolio-yellow">

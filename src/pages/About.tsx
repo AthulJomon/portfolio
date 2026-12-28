@@ -7,10 +7,10 @@ const About: React.FC = () => (
     title="/about"
     sky={
       <>
-        <p className="max-w-[24ch] font-black italic font-expanded text-[clamp(24px,3.2vw,46px)] leading-[1.1]">
+        <p className="max-w-[26ch] font-black italic font-condensed text-[clamp(32px,4.4vw,64px)] leading-[1.05]">
           {about.lead}
         </p>
-        <p className="mt-6 max-w-[56ch] font-medium font-expanded text-[clamp(15px,1.25vw,18px)] leading-normal">
+        <p className="mt-6 max-w-[56ch] font-medium font-semicondensed text-[clamp(17px,1.4vw,20px)] leading-normal">
           {about.body}
         </p>
       </>
@@ -20,8 +20,8 @@ const About: React.FC = () => (
     <dl className="grid gap-y-[clamp(20px,2.5vw,36px)]">
       {about.contacts.map(({ label, value, href }) => (
         <div key={label} className="grid items-baseline gap-x-10 md:grid-cols-[1fr_4fr]">
-          <dt className="font-bold font-expanded text-[clamp(15px,1.12vw,16px)]">{label}</dt>
-          <dd className="font-black italic font-expanded text-[clamp(20px,3.6vw,52px)] leading-tight">
+          <dt className="font-bold font-semicondensed text-[clamp(16px,1.25vw,18px)]">{label}</dt>
+          <dd className="font-black italic font-condensed text-[clamp(32px,5.21vw,75px)] leading-tight">
             {href ? (
               <a
                 href={href}
