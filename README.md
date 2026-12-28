@@ -41,6 +41,7 @@ bottom edges are Archivo's descenders, not layout.
 ```
 src/
 ├── App.tsx                 routes
+├── navItems.json           the four sections: nav links, routes and emitted pages
 ├── index.css               Tailwind + .font-condensed utility + reduced-motion guard
 ├── components/
 │   ├── Marquee.tsx         seamless infinite headline
@@ -57,3 +58,7 @@ exists purely so the nav links resolve. Replace it as each section gets designed
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and publishes to
 GitHub Pages.
+
+Pages has no SPA rewrite, so `npm run build` ends with `scripts/emit-route-pages.js`, which
+copies the built `index.html` to a page for each route in `src/navItems.json`. Those routes load
+directly with a 200; any other address gets `404.html` and a 404.

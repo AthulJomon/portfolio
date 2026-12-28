@@ -1,16 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import navItems from '../navItems.json';
 
 /**
  * Order follows the frame's y-coordinates (604 / 677 / 750 / 823), not the Figma
  * layer-tree order, which lists /etc before /usr.
+ *
+ * The list is JSON so scripts/emit-route-pages.js can emit a page for each route.
  */
-export const NAV_ITEMS = [
-  { label: '/dev', to: '/dev' },
-  { label: '/usr', to: '/usr' },
-  { label: '/etc', to: '/etc' },
-  { label: '/about', to: '/about' },
-];
+export const NAV_ITEMS = navItems;
 
 /** Shared type treatment: Helvetica Neue 97 Black Condensed Oblique at 60px. */
 export const navTypeClasses =
