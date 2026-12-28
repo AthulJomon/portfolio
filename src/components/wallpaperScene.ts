@@ -31,6 +31,11 @@ const ART = {
   hiddenBelow: 13.1,
   figure: { x: 1095, width: 45 },
 };
+/**
+ * Room the nav takes at the bottom of a phone screen: four 44px links, their
+ * offset from the bottom edge (see Home) and a small gap.
+ */
+const navRoom = (height: number) => 4 * 44 + Math.max(60, height * 0.1293) + 14;
 /** Keeps the figure readable on phones, where 1250px of art would shrink to 390. */
 const MIN_ART_SCALE = 0.7;
 
@@ -188,6 +193,9 @@ export const createScene = (
   const tall = height > width;
   const stripLeft = width * (tall ? 0.08 : 0.4);
   const stripRoom = width * (tall ? 0.86 : 0.56);
+  // On short phone screens the strips move up together, so none covers the nav.
+  const lowestStrip = Math.max(...STRIPS.map(({ tallY }) => tallY)) * ground;
+  const stripLift = tall ? Math.max(0, lowestStrip - (height - navRoom(height))) : 0;
   const largestStrip = Math.max(...STRIPS.map(({ size }) => size));
   const stripSize = Math.min((stripRoom / largestStrip / textWidth) * 100, height * 0.16);
 
@@ -220,7 +228,7 @@ export const createScene = (
       const k = px / 100;
       const slide = (1 - easeOut((t - enter) / 0.6)) * width + easeOut((t - leave) / 0.35) * width;
       ctx.save();
-      ctx.translate(stripLeft + slide - (t - enter) * width * 0.008, ground * (tall ? tallY : y));
+      ctx.translate(stripLeft + slide - (t - enter) * width * 0.008, ground * (tall ? tallY : y) - stripLift);
       ctx.rotate(-0.2);
       ctx.scale(k, k);
       ctx.fillStyle = strip;
