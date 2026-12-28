@@ -22,10 +22,16 @@ body {
   .font-condensed {
     font-stretch: 75%;
   }
+
+  /* A wider cut for running text, where the narrowest gets hard to read. */
+  .font-semicondensed {
+    font-stretch: 87.5%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-snap-in {
     animation: none;
   }
 }
