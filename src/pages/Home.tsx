@@ -13,7 +13,7 @@ const Home: React.FC = () => (
 
     {/* Headline ink starts at y=151 of 1024 → 13.96%. Offset is measured from the
         rendered frame rather than the node's y=133, since the gap between a text
-        node's box and its cap height differs between Helvetica Neue and Tektur. */}
+        node's box and its cap height differs between Helvetica Neue and Saira. */}
     <Marquee className="absolute inset-x-0 top-[13.96%]" />
 
     {/* The stack is anchored to the bottom of the frame rather than the top, so
