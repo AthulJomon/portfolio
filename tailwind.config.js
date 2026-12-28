@@ -10,7 +10,7 @@ module.exports = {
         'portfolio-black': '#000000',
       },
       fontFamily: {
-        display: ['Saira', 'Arial', 'sans-serif'],
+        display: ['Tektur', 'Arial', 'sans-serif'],
       },
       keyframes: {
         marquee: {
