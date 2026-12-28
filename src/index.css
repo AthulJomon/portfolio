@@ -11,23 +11,18 @@ body {
 
 @layer utilities {
   /* Tailwind 3.2 has no font-stretch utility. Archivo's variable width axis runs
-     62-125; 62 is its narrowest cut and the closest match to Helvetica Neue
-     Condensed. font-variation-settings drives the variable font, font-stretch is
-     the fallback for browsers resolving a static instance. */
-  .font-condensed {
-    font-stretch: 62%;
-    font-variation-settings: 'wdth' 62;
-  }
-
-  /* A wider cut of the same axis for running text, where 62 gets hard to read. */
-  .font-semicondensed {
-    font-stretch: 85%;
-    font-variation-settings: 'wdth' 85;
+     62-125; 125 is its widest cut and matches the heavy extended lettering in the
+     style reference. font-variation-settings drives the variable font,
+     font-stretch is the fallback for browsers resolving a static instance. */
+  .font-expanded {
+    font-stretch: 125%;
+    font-variation-settings: 'wdth' 125;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-snap-in {
     animation: none;
   }
 }

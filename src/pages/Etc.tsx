@@ -7,7 +7,7 @@ const Etc: React.FC = () => (
     title="/etc"
     skyHeight="short"
     sky={
-      <p className="font-bold font-condensed text-[clamp(28px,3.6vw,52px)] leading-[1.1]">{etc.intro}</p>
+      <p className="font-black italic font-expanded text-[clamp(22px,2.8vw,40px)] leading-[1.15]">{etc.intro}</p>
     }
   >
     <ul className="grid gap-x-[clamp(20px,3.26vw,47px)] gap-y-[clamp(48px,6vw,88px)] md:grid-cols-2">
@@ -22,15 +22,15 @@ const Etc: React.FC = () => (
             loading="lazy"
             className="h-auto w-full"
           />
-          <h2 className="mt-5 font-bold font-condensed text-[clamp(32px,4.4vw,64px)] leading-none">
+          <h2 className="mt-5 font-black italic font-expanded text-[clamp(26px,3vw,44px)] leading-none">
             <a
               href={href}
-              className="underline decoration-2 underline-offset-8 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
+              className="underline decoration-2 underline-offset-8 hover:bg-portfolio-yellow hover:text-portfolio-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-portfolio-yellow"
             >
               {title}
             </a>
           </h2>
-          <p className="mt-4 max-w-[46ch] font-semicondensed text-[clamp(16px,1.25vw,18px)] leading-normal">
+          <p className="mt-4 max-w-[46ch] font-expanded text-[clamp(15px,1.12vw,16px)] font-medium leading-normal">
             {caption}
           </p>
         </li>
