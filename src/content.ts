@@ -51,16 +51,6 @@ export const dev: { intro: string; projects: Project[] } = {
       ],
     },
     {
-      name: 'geodata processing',
-      year: '2023',
-      summary:
-        'Scripts that convert folders of aerial images to GeoTIFF, one at a time or four at once, and time the difference. Made for an ISRO-IIRS course.',
-      stack: 'Python, GDAL',
-      links: [
-        { label: 'source', href: 'https://github.com/AthulJomon/GeoData-Processing-Using-Python' },
-      ],
-    },
-    {
       name: 'socket chat',
       year: '2023',
       summary:
@@ -69,17 +59,6 @@ export const dev: { intro: string; projects: Project[] } = {
       links: [
         { label: 'chat source', href: 'https://github.com/AthulJomon/Python-Chat-App' },
         { label: 'file transfer source', href: 'https://github.com/AthulJomon/Python-File-Transfer-Using-Sockets' },
-      ],
-    },
-    {
-      name: 'tecknowledge-y',
-      year: '2023',
-      summary:
-        'A gadget guide that puts phones, their key specs and the most reviewed brands on one page.',
-      stack: 'HTML, CSS',
-      links: [
-        { label: 'live', href: 'https://athuljomon.github.io/Tech-Recommendation-Web-App/' },
-        { label: 'source', href: 'https://github.com/AthulJomon/Tech-Recommendation-Web-App' },
       ],
     },
   ],
