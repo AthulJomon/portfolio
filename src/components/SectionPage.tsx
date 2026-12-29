@@ -40,7 +40,7 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
           skyHeight === 'full' ? 'min-h-viewport' : 'min-h-[min(78vh,90vw)]'
         }`}
       >
-        <header className="flex items-baseline justify-between gap-3 px-[clamp(20px,3.26vw,47px)] pt-[clamp(12px,2vw,28px)] font-condensed text-[clamp(18px,1.95vw,28px)] leading-tight">
+        <header className="flex items-baseline justify-between gap-3 px-page pt-[clamp(12px,2vw,28px)] font-condensed text-[clamp(18px,1.95vw,28px)] leading-tight">
           <Link to="/" className={`font-black italic ${headerLinkClasses}`}>
             {SITE_TITLE}
           </Link>
@@ -58,14 +58,14 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
         </header>
 
         <div className="flex grow flex-col">
-          <div className="animate-snap-in px-[clamp(20px,3.26vw,47px)] pb-10 pt-[clamp(32px,5vw,72px)]">{sky}</div>
+          <div className="animate-snap-in px-page pb-10 pt-[clamp(32px,5vw,72px)]">{sky}</div>
 
           {/* The wallpaper's ground line is 68.9/1250 of its width above the bottom, and it
               is never under 875px wide. Tektur's baseline sits about 0.16em above the bottom of a
               leading-none box. The margin puts one on the other, so the letters stand on
               the horizon. A long name is set smaller on phones, to end before the figure. */}
           <h1
-            className={`mb-[calc(max(5.51vw,48.2px)-0.16em)] mt-auto animate-snap-in whitespace-nowrap pl-[clamp(20px,3.26vw,47px)] font-black italic leading-none font-condensed md:text-[24vw] ${
+            className={`mb-[calc(max(5.51vw,48.2px)-0.16em)] mt-auto animate-snap-in whitespace-nowrap pl-page font-black italic leading-none font-condensed md:text-[24vw] ${
               title.length > 5 ? 'text-[19vw]' : 'text-[28vw]'
             }`}
           >
@@ -77,7 +77,8 @@ const SectionPage: React.FC<SectionPageProps> = ({ title, sky, skyHeight = 'full
         <Wallpaper />
       </div>
 
-      <div className="px-[clamp(20px,3.26vw,47px)] pb-[clamp(56px,8vw,120px)] pt-[clamp(32px,5vw,72px)] text-portfolio-yellow">
+      {/* relative, so it scrolls over the strip of ground fixed at the bottom edge. */}
+      <div className="relative px-page pb-[clamp(56px,8vw,120px)] pt-[clamp(32px,5vw,72px)] text-portfolio-yellow">
         {children}
       </div>
     </main>

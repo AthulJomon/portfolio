@@ -15,6 +15,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      spacing: {
+        // Side margin, 47px on the 1440px frame. Wider beside an iPhone's notch.
+        page: 'max(clamp(20px, 3.26vw, 47px), env(safe-area-inset-left), env(safe-area-inset-right))',
+      },
       colors: {
         'portfolio-yellow': '#F2E900',
         'portfolio-black': '#000000',
