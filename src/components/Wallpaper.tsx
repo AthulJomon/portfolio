@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import Ground from './Ground';
 import { FIGURE, HILLS } from './landscapeArt';
 
 const LOOP_SECONDS = 12;
@@ -151,6 +152,7 @@ const Wallpaper: React.FC = () => {
         </g>
         <rect y={GROUND} width="1250" height="70" />
       </svg>
+      <Ground />
     </div>
   );
 };
